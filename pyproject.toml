@@ -1,7 +1,7 @@
 [project]
 name = "finma-rag-assistant"
 version = "0.1.0"
-description = "RAG-Assistent für FINMA-Rundschreiben mit Quellenangabe pro Randziffer"
+description = "RAG assistant for FINMA circulars with a source reference for every answer"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
