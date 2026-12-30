@@ -3,12 +3,15 @@
 import csv
 from datetime import datetime
 from pathlib import Path
+from statistics import median
+from time import perf_counter
 
 from pydantic import BaseModel
 
 from src import tracing
 from src.api import get_assistant
 from src.chain import Assistant
+from src.config import get_settings
 from src.models import RefusalReason
 
 EVAL_DIR = Path(__file__).resolve().parent
@@ -41,32 +44,62 @@ def load_questions(path: Path = EVAL_DIR / "questions.jsonl") -> list[Question]:
 
 def first_rank(expected: list[str], found: list[str]) -> int | None:
     """Platz des ersten Treffers, der in `expected` steht, gezählt ab 1."""
-    # TODO(A7)
-    raise NotImplementedError("A7: first_rank")
+    for rank, reference in enumerate(found, start=1):
+        if reference in expected:
+            return rank
+    return None
 
 
 def hit_rate(rows: list[Row]) -> float:
     """Anteil der beantwortbaren Fragen mit einem richtigen Treffer."""
-    # TODO(A7): Welche Fragen gehören in den Nenner?
-    raise NotImplementedError("A7: hit_rate")
+    answerable = [row for row in rows if row.expected]
+    hits = [row for row in answerable if row.rank is not None]
+    return len(hits) / len(answerable)
 
 
 def mrr(rows: list[Row]) -> float:
     """Mittelwert von 1/Platz über die beantwortbaren Fragen, nicht gefunden zählt 0."""
-    # TODO(A7)
-    raise NotImplementedError("A7: mrr")
+    answerable = [row for row in rows if row.expected]
+    return sum(1 / row.rank for row in answerable if row.rank is not None) / len(answerable)
 
 
 def refusal_rate(rows: list[Row]) -> float:
     """Anteil der unbeantwortbaren Fragen, die abgelehnt wurden."""
-    # TODO(A7)
-    raise NotImplementedError("A7: refusal_rate")
+    unanswerable = [row for row in rows if not row.expected]
+    return sum(row.refused for row in unanswerable) / len(unanswerable)
+
+
+def false_refusal_rate(rows: list[Row]) -> float:
+    """Anteil der beantwortbaren Fragen, die zu Unrecht abgelehnt wurden.
+
+    Ohne diesen Wert erreicht ein System, das immer ablehnt, eine Ablehnungsquote von 100 %.
+    """
+    answerable = [row for row in rows if row.expected]
+    return sum(row.refused for row in answerable) / len(answerable)
 
 
 def evaluate(questions: list[Question], assistant: Assistant) -> list[Row]:
     """Stellt jede Frage einmal und misst die Dauer."""
-    # TODO(A7)
-    raise NotImplementedError("A7: evaluate")
+    rows = []
+    for question in questions:
+        start = perf_counter()
+        answer = assistant.ask(question.question)
+        seconds = perf_counter() - start
+        found = [f"{hit.chunk.circular} Rz {hit.chunk.rz}" for hit in answer.hits]
+        rows.append(
+            Row(
+                id=question.id,
+                question=question.question,
+                expected=question.expected,
+                found=found,
+                rank=first_rank(question.expected, found),
+                refused=answer.refused,
+                reason=answer.reason,
+                answer=answer.text,
+                seconds=seconds,
+            )
+        )
+    return rows
 
 
 def main() -> None:
@@ -84,9 +117,11 @@ def main() -> None:
         writer.writerows(row.model_dump() for row in rows)
 
     print("| Messwert | Ergebnis |\n|---|---|")
-    print(f"| Hit Rate@5 | {hit_rate(rows):.0%} |")
+    print(f"| Hit Rate@{get_settings().top_k} | {hit_rate(rows):.0%} |")
     print(f"| MRR | {mrr(rows):.2f} |")
     print(f"| Ablehnungsquote | {refusal_rate(rows):.0%} |")
+    print(f"| Zu Unrecht abgelehnt | {false_refusal_rate(rows):.0%} |")
+    print(f"| Dauer pro Frage (Median) | {median(row.seconds for row in rows):.1f} s |")
     print(f"\nEinzelne Antworten: {target}")
 
 

@@ -1,2 +1,20 @@
-{"id": "beispiel-1", "question": "In welcher Form muss ein Outsourcing vertraglich geregelt sein?", "expected": ["2018/3 Rz 32"]}
-{"id": "beispiel-2", "question": "Wie hoch ist der aktuelle Leitzins der SNB?", "expected": []}
+{"id": "f01", "question": "Innerhalb welcher Fristen muss eine Bank eine Cyber-Attacke der FINMA melden?", "expected": ["2023/1 Rz 68"]}
+{"id": "f02", "question": "Wie oft muss eine Bank der Kategorie 3 ihre Krisenorganisation testen?", "expected": ["2023/1 Rz 92"]}
+{"id": "f03", "question": "Was ist der Unterschied zwischen RTO und RPO?", "expected": ["2023/1 Rz 10"]}
+{"id": "f04", "question": "Wer genehmigt bei einer Bank der Kategorie 3 die Unterbrechungstoleranzen, und wie oft?", "expected": ["2023/1 Rz 103"]}
+{"id": "f05", "question": "Darf eine Bank den Entscheid, ob sie einen Kunden aufnimmt, auslagern?", "expected": ["2018/3 Rz 8"]}
+{"id": "f06", "question": "Was muss eine Bank zusichern können, damit sie Funktionen ins Ausland auslagern darf?", "expected": ["2018/3 Rz 30"]}
+{"id": "f07", "question": "Welche Angaben gehören ins Inventar der ausgelagerten Funktionen?", "expected": ["2018/3 Rz 14"]}
+{"id": "f08", "question": "Was gilt, wenn der Dienstleister wichtige Aufgaben an einen Subunternehmer weitergibt?", "expected": ["2018/3 Rz 33"]}
+{"id": "f09", "question": "Wie viele Mitglieder des Verwaltungsrats einer Bank müssen unabhängig sein?", "expected": ["2017/1 Rz 17"]}
+{"id": "f10", "question": "Welche Banken müssen einen Risikoausschuss einrichten?", "expected": ["2017/1 Rz 31"]}
+{"id": "f11", "question": "Wie oft berichtet die Compliance-Funktion dem Oberleitungsorgan über das Compliance-Risiko?", "expected": ["2017/1 Rz 80"]}
+{"id": "f12", "question": "An wen kann eine Bank die Aufgaben der internen Revision übertragen?", "expected": ["2017/1 Rz 84", "2017/1 Rz 85", "2017/1 Rz 86"]}
+{"id": "f13", "question": "Was sind physische Risiken? Nenne Beispiele.", "expected": ["2026/1 Rz 11"]}
+{"id": "f14", "question": "Ab wann müssen Banken der Kategorie 3 die Vorgaben zu klimabezogenen Finanzrisiken umsetzen?", "expected": ["2026/1 Rz 65"]}
+{"id": "f15", "question": "Muss eine Bank prüfen, ob ihre öffentlichen Aussagen zur Nachhaltigkeit zu ihrer Strategie passen?", "expected": ["2026/1 Rz 32"]}
+{"id": "f16", "question": "Mit welchen Massnahmen kann eine Bank naturbezogene Kreditrisiken verringern?", "expected": ["2026/1 Rz 37", "2026/1 Rz 38", "2026/1 Rz 39", "2026/1 Rz 40", "2026/1 Rz 41"]}
+{"id": "f17", "question": "Wie hoch muss die Liquidity Coverage Ratio (LCR) einer Bank mindestens sein?", "expected": []}
+{"id": "f18", "question": "Welche Cloud-Anbieter hat die FINMA für Banken zugelassen?", "expected": []}
+{"id": "f19", "question": "Wie hoch ist die Busse, wenn eine Bank eine Cyber-Attacke zu spät meldet?", "expected": []}
+{"id": "f20", "question": "Wie viele Jahre darf ein Mitglied des Oberleitungsorgans höchstens im Amt bleiben?", "expected": []}

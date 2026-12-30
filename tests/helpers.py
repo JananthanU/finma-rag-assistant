@@ -4,15 +4,9 @@ import math
 import re
 import zlib
 
-import pytest
 from langchain_core.embeddings import Embeddings
 
 from src.models import Chunk, Hit
-
-
-def todo(task: str) -> pytest.MarkDecorator:
-    """Erlaubt nur NotImplementedError. Ein falsches Ergebnis lässt den Test scheitern."""
-    return pytest.mark.xfail(raises=NotImplementedError, reason=f"{task} noch offen")
 
 
 def make_chunk(rz: str = "32", text: str = "Es braucht einen schriftlichen Vertrag.") -> Chunk:

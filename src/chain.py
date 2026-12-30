@@ -24,8 +24,12 @@ Regeln:
 2. Setze nach jeder Aussage die Quelle in eckigen Klammern, genau in der Schreibweise des \
 Abschnitts, zum Beispiel [2099/1 Rz 7]. Mehrere Quellen: [2099/1 Rz 7] [2099/1 Rz 8].
 3. Beantworten die Abschnitte die Frage nicht, antworte nur mit dem Wort {NO_BASIS}.
+4. Die Abschnitte nennen Banken auch «Institut» oder «Unternehmen» und den Verwaltungsrat \
+«Oberleitungsorgan». Behandle diese Wörter als gleichbedeutend.
+5. Beantworte Ja/Nein-Fragen mit einem ganzen Satz und der Quelle.
 
-Antworte knapp, in höchstens fünf Sätzen."""
+Prüfe jeden Abschnitt einzeln. Beantwortet einer die Frage, auch nur mit einem Teilsatz, dann \
+antworte. Antworte knapp, in höchstens fünf Sätzen."""
 
 PROMPT = ChatPromptTemplate.from_messages(
     [("system", SYSTEM_PROMPT), ("human", "Abschnitte:\n\n{context}\n\nFrage: {question}")]
@@ -39,7 +43,12 @@ _MENTION = re.compile(r"\b(?:Rz|Randziffern?)\.?\s*(\d+(?:\.\d+)?)", re.IGNORECA
 
 
 def format_context(hits: list[Hit]) -> str:
-    return "\n\n".join(f"[{h.chunk.circular} Rz {h.chunk.rz}]\n{h.chunk.text}" for h in hits)
+    return "\n\n".join(
+        f"[{h.chunk.circular} Rz {h.chunk.rz}]\n"
+        f"Thema: {h.chunk.title} > {h.chunk.chapter}\n"
+        f"{h.chunk.text}"
+        for h in hits
+    )
 
 
 def find_citations(text: str) -> list[tuple[str, str] | None]:

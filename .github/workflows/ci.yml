@@ -20,3 +20,28 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+
+  # Lädt die PDFs von finma.ch, prüft die Zerlegung und stoppt, wenn die Suche schlechter wird.
+  search-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run python -c "from src.config import get_settings; from src.download import download_missing; download_missing(get_settings().raw_dir)"
+      - run: uv run pytest tests/test_pdf_layout.py tests/test_ingest.py
+      - run: uv run python -m eval.compare_search --min-hit-rate 0.75 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag finma-rag .
+      - run: scripts/smoke-test.sh finma-rag

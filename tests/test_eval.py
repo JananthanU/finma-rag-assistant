@@ -5,6 +5,7 @@ from eval.run_eval import (
     Question,
     Row,
     evaluate,
+    false_refusal_rate,
     first_rank,
     hit_rate,
     load_questions,
@@ -13,7 +14,7 @@ from eval.run_eval import (
 )
 from src.chain import Assistant
 from src.circulars import BY_NUMBER
-from tests.helpers import FakeRetriever, make_chunk, todo
+from tests.helpers import FakeRetriever, make_chunk
 
 
 def row(rank: int | None = None, *, answerable: bool = True, refused: bool = False) -> Row:
@@ -40,29 +41,28 @@ def test_questions_refer_to_existing_rz():
         assert rz in BY_NUMBER[circular].expected_rz, reference
 
 
-@todo("A7")
 def test_first_rank():
     found = ["2018/3 Rz 16", "2017/1 Rz 32", "2018/3 Rz 32", "2018/3 Rz 33"]
     assert first_rank(["2018/3 Rz 33", "2018/3 Rz 32"], found) == 3
     assert first_rank(["2023/1 Rz 1"], found) is None
 
 
-@todo("A7")
 def test_hit_rate_counts_only_answerable_questions():
     assert hit_rate(ROWS) == pytest.approx(3 / 4)
 
 
-@todo("A7")
 def test_mrr():
     assert mrr(ROWS) == pytest.approx((1 + 1 / 2 + 0 + 1 / 4) / 4)
 
 
-@todo("A7")
 def test_refusal_rate_counts_only_unanswerable_questions():
     assert refusal_rate(ROWS) == pytest.approx(1 / 2)
 
 
-@todo("A7")
+def test_false_refusal_rate_counts_only_answerable_questions():
+    assert false_refusal_rate(ROWS) == pytest.approx(1 / 4)
+
+
 def test_evaluate():
     questions = [
         Question(id="a", question="Welche Form gilt?", expected=["2018/3 Rz 32"]),

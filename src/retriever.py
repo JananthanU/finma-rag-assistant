@@ -13,6 +13,11 @@ from src.config import get_settings
 from src.models import Chunk, Hit, IndexNotReadyError
 
 
+def searchable_text(chunk: Chunk) -> str:
+    """Text für die Suche. Viele Randziffern nennen ihr Thema nur im Titel des Kapitels."""
+    return f"{chunk.title} > {chunk.chapter}\n{chunk.text}"
+
+
 class Retriever(Protocol):
     def search(self, question: str, k: int = 5) -> list[Hit]: ...
 
@@ -30,8 +35,8 @@ class ChromaRetriever:
         """Ersetzt den ganzen Index. Zweimal ausführen darf nichts verdoppeln."""
         self.db.reset_collection()
         self.db.add_texts(
-            texts=[c.text for c in chunks],
-            metadatas=[c.model_dump(exclude={"text"}) for c in chunks],
+            texts=[searchable_text(c) for c in chunks],
+            metadatas=[c.model_dump() for c in chunks],  # enthält den unveränderten Text
             ids=[f"{c.circular}-{c.rz}-{c.part}" for c in chunks],
         )
 
@@ -45,7 +50,7 @@ class ChromaRetriever:
             raise IndexNotReadyError
         hits = []
         for document, distance in results:
-            chunk = Chunk(text=document.page_content, **document.metadata)
+            chunk = Chunk(**document.metadata)
             hits.append(Hit(chunk=chunk, score=1 - distance))
         return hits
 

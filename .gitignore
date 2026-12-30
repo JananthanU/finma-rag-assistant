@@ -4,6 +4,9 @@
 # FINMA-Dokumente, Index und Modelle bleiben lokal (Nutzungsrechte)
 data/
 
+# Einzelne Antworten der Evaluation, sie enthalten Auszüge aus den Rundschreiben
+eval/results/
+
 # Private Notizen
 notes/
 
